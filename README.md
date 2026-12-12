@@ -1,0 +1,29 @@
+# Loyalsoldier 直连规则 · Loon 转换版
+
+2026-12-12 · 本包只包含这一份域名直连规则，不是整份 Loon 配置。不包含节点、订阅密钥、DNS 设置、IP 规则或默认策略。
+
+| 文件 | 用途 |
+| --- | --- |
+| `rules/direct-local.txt` | 本地规则，每条已带 `DIRECT`。合并到现有配置副本的 `[Rule]`，不要替换整份配置。 |
+| `rules/direct.lsr` | 订阅用的规则正文，不含策略。存入私有仓库可以归档；若未来用可访问的规则地址订阅，在 `[Remote Rule]` 为该订阅选择 `DIRECT`。 |
+| `source/direct.txt`、`scripts/convert_direct.py` | 原始快照及可复现转换脚本，运行时不依赖网络。 |
+| `LICENSE` | 上游 GPL v3 许可证原文。 |
+
+## 核验和测试
+
+- 原有的 108,681 条逐项转换，保留顺序；其中 562 条精确匹配（`DOMAIN`），108,119 条带 `+.` 的后缀匹配（`DOMAIN-SUFFIX`）。无原始重复行、无丢弃项。
+- 源表含 49 个单标签后缀，包括 `+.cn`。这是宽泛的直连项，转换保留这个范围，不额外扩充。源表也有部分广告相关域名，不代表这些域名应覆盖你已有的拦截策略。
+- 先备份并用 Loon 配置副本测试。在现有 `[Rule]` 中把需要保留的本地代理、拦截例外放在直连规则之前，保留原来的 `FINAL`。Loon 的本地规则优先于插件和订阅；如果现有例外只在插件或远程规则里，不要把整张表直接加进正在使用的配置。合并后用 Loon 请求记录确认典型域名的实际策略。
+- 已做文件级逐行反向比对，未在你的 iPhone 上做运行验证。私有 GitHub 不是匿名远程订阅地址；不要把 GitHub 令牌放进配置或链接。
+
+## 来源与复现
+
+- [Loyalsoldier/clash-rules：固定版本 direct.txt](https://github.com/Loyalsoldier/clash-rules/blob/cfca662055d4d32e5ad04ab58b3a2dbf8df0828f/direct.txt)
+- [上游许可证](https://github.com/Loyalsoldier/clash-rules/blob/master/LICENSE)
+- [Clash 域名语义](https://wiki.metacubex.one/en/handbook/syntax/#domain-wildcards) · [Loon 域名规则](https://nsloon.app/docs/Rule/domain_rule/) · [Loon 优先级](https://nsloon.app/docs/Rule/)
+- 源文件 SHA-256：`dd50de96a4a50f92ff448b9fad4405334457f60048f9202419a4b1c36ca17255`
+- 转换版本继续保留 GPL v3 许可和上游出处；格式转换未对规则数据作筛选或增删。
+
+```sh
+python3 scripts/convert_direct.py source/direct.txt rules
+```
