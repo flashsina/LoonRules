@@ -1,6 +1,6 @@
-# Loyalsoldier 直连规则 · Loon 转换版
+# Loyalsoldier 分流规则 · Loon 转换版
 
-2026-12-12 · 本包只包含这一份域名直连规则，不是整份 Loon 配置。不包含节点、订阅密钥、DNS 设置、IP 规则或默认策略。
+2026-12-12 · 本仓库收录域名直连规则和 Apple 合并规则，不是整份 Loon 配置。不包含节点、订阅密钥、DNS 设置、IP 规则或默认策略。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -9,12 +9,12 @@
 | `source/direct.txt`、`scripts/convert_direct.py` | 原始快照及可复现转换脚本，运行时不依赖网络。 |
 | `LICENSE` | 上游 GPL v3 许可证原文。 |
 
-## 核验和测试
+## 直连规则首版核验
 
 - 原有的 108,681 条逐项转换，保留顺序；其中 562 条精确匹配（`DOMAIN`），108,119 条带 `+.` 的后缀匹配（`DOMAIN-SUFFIX`）。无原始重复行、无丢弃项。
 - 源表含 49 个单标签后缀，包括 `+.cn`。这是宽泛的直连项，转换保留这个范围，不额外扩充。源表也有部分广告相关域名，不代表这些域名应覆盖你已有的拦截策略。
 - 先备份并用 Loon 配置副本测试。在现有 `[Rule]` 中把需要保留的本地代理、拦截例外放在直连规则之前，保留原来的 `FINAL`。Loon 的本地规则优先于插件和订阅；如果现有例外只在插件或远程规则里，不要把整张表直接加进正在使用的配置。合并后用 Loon 请求记录确认典型域名的实际策略。
-- 已做文件级逐行反向比对，未在你的 iPhone 上做运行验证。私有 GitHub 不是匿名远程订阅地址；不要把 GitHub 令牌放进配置或链接。
+- 已做文件级逐行反向比对，未在你的 iPhone 上做运行验证。仓库公开时可使用 Raw 链接订阅；如改回私有，应改用本地版。不要把 GitHub 令牌放进配置或链接。
 
 ## 来源与复现
 
@@ -26,4 +26,16 @@
 
 ```sh
 python3 scripts/convert_direct.py source/direct.txt rules
+```
+
+## Apple 合并规则
+
+[`apple.lsr` 公开订阅链接](https://raw.githubusercontent.com/flashsina/LoonRules/main/rules/apple.lsr) · [`apple-local.txt` 本地直连版](rules/apple-local.txt)
+
+在 Loon 中添加上面的 Raw 链接，策略选择 `DIRECT`。这是同一份规则的两种用法，不需要同时添加订阅和本地版。
+
+首次转换将 Loyalsoldier 的 [icloud.txt](https://github.com/Loyalsoldier/clash-rules/blob/cfca662055d4d32e5ad04ab58b3a2dbf8df0828f/icloud.txt) 与 [apple.txt](https://github.com/Loyalsoldier/clash-rules/blob/cfca662055d4d32e5ad04ab58b3a2dbf8df0828f/apple.txt) 合成一份。两个段落保留来源标记：iCloud 53 条、Apple 162 条，共 215 条；Apple 组 3 条同策略子域已被更宽后缀覆盖，因此省去。原始快照和 GPL v3 许可保留。后续上游版本以更新提交记录为准。
+
+```sh
+python3 scripts/merge_apple.py source/icloud.txt source/apple.txt rules
 ```
