@@ -1,12 +1,14 @@
 # Loyalsoldier 分流规则 · Loon 转换版
 
-2026-12-12 · 本仓库收录域名直连规则和 Apple 合并规则，不是整份 Loon 配置。不包含节点、订阅密钥、DNS 设置、IP 规则或默认策略。
+2026-12-12 · 本仓库收录域名直连规则、BL 规则和 Apple 合并规则，不是整份 Loon 配置。不包含节点、订阅密钥、DNS 设置、IP 规则或默认策略。
 
 | 文件 | 用途 |
 | --- | --- |
 | `rules/direct-local.txt` | 本地规则，每条已带 `DIRECT`。合并到现有配置副本的 `[Rule]`，不要替换整份配置。 |
 | `rules/direct.lsr` | 订阅用的规则正文，不含策略。存入私有仓库可以归档；若未来用可访问的规则地址订阅，在 `[Remote Rule]` 为该订阅选择 `DIRECT`。 |
 | `source/direct.txt`、`scripts/convert_direct.py` | 原始快照及可复现转换脚本，运行时不依赖网络。 |
+| `rules/BL.lsr` | 订阅用的 BL 规则正文，不含策略。在 `[Remote Rule]` 为该订阅选择代理策略。 |
+| `source/gfw.txt`、`scripts/convert_bl.py` | 上游快照及可复现转换脚本，只写出 `rules/BL.lsr`，运行时不依赖网络。 |
 | `LICENSE` | 上游 GPL v3 许可证原文。 |
 
 ## 直连规则首版核验
@@ -38,4 +40,18 @@ python3 scripts/convert_direct.py source/direct.txt rules
 
 ```sh
 python3 scripts/merge_apple.py source/icloud.txt source/apple.txt rules
+```
+
+## BL
+
+[`BL.lsr` 公开订阅链接](https://raw.githubusercontent.com/flashsina/LoonRules/main/rules/BL.lsr)
+
+BL 共 4489 条 `DOMAIN-SUFFIX`。订阅文件不含策略，在 Loon 里为该订阅选择代理策略。
+
+上游来源：<https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/gfw.txt>
+
+原始快照在 `source/gfw.txt`（SHA-256 `1b96082b7eb7349c578f1e5061d567b6b0aa3d32e61b3bb1a1890d37c6a65d5b`）。转换保留顺序，未筛选或增删。
+
+```sh
+python3 scripts/convert_bl.py source/gfw.txt rules
 ```
