@@ -17,16 +17,17 @@
 - 2026-12-13 按上游 release 分支更新：现为 108,645 条，保留顺序；其中 562 条精确匹配（`DOMAIN`），108,083 条带 `+.` 的后缀匹配（`DOMAIN-SUFFIX`）。与上一版相比，上游移除 37 条、新增 1 条，均为后缀匹配。无原始重复行、无丢弃项。
 - 2026-12-14 按上游 release 分支更新：现为 108,607 条，保留顺序；其中 562 条精确匹配（`DOMAIN`），108,045 条带 `+.` 的后缀匹配（`DOMAIN-SUFFIX`）。与上一版相比，上游移除 39 条、新增 1 条，均为后缀匹配。无原始重复行、无丢弃项。
 - 2026-12-16 按上游 release 分支更新：现为 108,563 条，保留顺序；其中 562 条精确匹配（`DOMAIN`），108,001 条带 `+.` 的后缀匹配（`DOMAIN-SUFFIX`）。与上一版相比，上游移除 51 条、新增 7 条，均为后缀匹配。无原始重复行、无丢弃项。
+- 2026-12-17 按上游 release 分支更新：现为 108,652 条，保留顺序；其中 562 条精确匹配（`DOMAIN`），108,090 条带 `+.` 的后缀匹配（`DOMAIN-SUFFIX`）。与上一版相比，上游移除 68 条、新增 157 条，均为后缀匹配。无原始重复行、无丢弃项。
 - 源表含 49 个单标签后缀，包括 `+.cn`。这是宽泛的直连项，转换保留这个范围，不额外扩充。源表也有部分广告相关域名，不代表这些域名应覆盖你已有的拦截策略。
 - 先备份并用 Loon 配置副本测试。在现有 `[Rule]` 中把需要保留的本地代理、拦截例外放在直连规则之前，保留原来的 `FINAL`。Loon 的本地规则优先于插件和订阅；如果现有例外只在插件或远程规则里，不要把整张表直接加进正在使用的配置。合并后用 Loon 请求记录确认典型域名的实际策略。
 - 已做文件级逐行反向比对，未在你的 iPhone 上做运行验证。仓库公开时可使用 Raw 链接订阅；如改回私有，应改用本地版。不要把 GitHub 令牌放进配置或链接。
 
 ## 来源与复现
 
-- [Loyalsoldier/clash-rules：当前快照 direct.txt](https://github.com/Loyalsoldier/clash-rules/blob/050d60e54ef5122951c21f56c5e777daff501a50/direct.txt)（release 分支提交 `050d60e`，2026-12-16 更新；首版来自 `cfca662`）
+- [Loyalsoldier/clash-rules：当前快照 direct.txt](https://github.com/Loyalsoldier/clash-rules/blob/e249809d45dc9e7da444114422b8a4773e72ac69/direct.txt)（release 分支提交 `e249809`，2026-12-17 更新；首版来自 `cfca662`）
 - [上游许可证](https://github.com/Loyalsoldier/clash-rules/blob/master/LICENSE)
 - [Clash 域名语义](https://wiki.metacubex.one/en/handbook/syntax/#domain-wildcards) · [Loon 域名规则](https://nsloon.app/docs/Rule/domain_rule/) · [Loon 优先级](https://nsloon.app/docs/Rule/)
-- 源文件 SHA-256：`b1438b8234046a453ad89e5066176c1db8efd5733e1e5f57454a33d888457c7e`
+- 源文件 SHA-256：`9ebef0c9c74df11be3fb33d05f7c329578e31e362cf38e27ed8d6cf69fc57abe`
 - 转换版本继续保留 GPL v3 许可和上游出处；格式转换未对规则数据作筛选或增删。
 
 ```sh
