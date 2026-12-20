@@ -1,5 +1,5 @@
 #!name=国内 DNS 映射
-#!desc=国内常用域名及抖音走 AliDNS + DNSPod 双 DoH，不影响 TikTok 与海外防漏
+#!desc=覆盖 .cn、抖音、常用大站及国内银行/支付/购物/金融证券，走 AliDNS + DNSPod 双 DoH，不影响 TikTok 与海外防漏
 #!tag=DNS
 #!date=2026-12-19
 
@@ -11,6 +11,7 @@ DOMAIN,doh.pub,DIRECT
 dns.alidns.com = 223.5.5.5,223.6.6.6
 doh.pub = 1.12.12.12,120.53.53.53
 
+# 所有 .cn（含 .gov.cn 税务/政务、.com.cn 银行与机构）
 *.cn = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 
 # 抖音 / 字节国内（不含 TikTok）
@@ -34,23 +35,89 @@ doh.pub = 1.12.12.12,120.53.53.53
 *.ecombdapi.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 *.bdurl.net = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 
-# 常用国内大站 / CDN
-*.qq.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
-*.weixin.qq.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
-*.wechat.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
-*.qpic.cn = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+# 银行 / 支付 / 银联
+*.cmbchina.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.icbc.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.ccb.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.bankcomm.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.cib.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.spdb.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.cmbc.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.cebbank.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.citicbank.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.cgbchina.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.hxb.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.psbc.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.abchina.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.bankofchina.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.webank.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.mybank.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.pingan.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.unionpay.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.95516.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.alipay.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.alipayobjects.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.tenpay.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.jdfinance.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+
+# 金融 / 证券 / 基金 / 保险
+*.eastmoney.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.dfcfw.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.1234567.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.10jqka.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.iwencai.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.xueqiu.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.imedao.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.gtja.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.htsc.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.gf.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.chinastock.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.citics.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.cicc.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.cmschina.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.tdx.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.chinalife.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.cpic.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.picc.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.taikang.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.antgroup.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+
+# 购物 / 本地生活 / 出行 / 快递
 *.taobao.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 *.tmall.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 *.alicdn.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
-*.alipay.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.goofish.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.cainiao.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.ele.me = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 *.jd.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 *.360buyimg.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.pinduoduo.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.yangkeduo.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.meituan.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.meituan.net = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.dianping.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.vip.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.suning.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.dewu.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.xiaohongshu.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.xhscdn.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.ctrip.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.qunar.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.fliggy.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.didiglobal.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.udache.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.sf-express.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.amap.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.autonavi.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+
+# 常用国内大站 / 平台
+*.qq.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.wechat.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 *.bilibili.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 *.hdslb.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 *.baidu.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.bdimg.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 *.163.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 *.126.net = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
-*.xiaohongshu.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
-*.meituan.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
-*.amap.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.cmpassport.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 *.apple.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
