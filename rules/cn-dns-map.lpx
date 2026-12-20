@@ -8,8 +8,8 @@ DOMAIN,dns.alidns.com,DIRECT
 DOMAIN,doh.pub,DIRECT
 
 [Host]
-dns.alidns.com = 223.5.5.5,223.6.6.6
-doh.pub = 1.12.12.12,120.53.53.53
+dns.alidns.com = 223.5.5.5
+doh.pub = 1.12.12.12
 
 # 所有 .cn（含 .gov.cn 税务/政务、.com.cn 银行与机构）
 *.cn = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
