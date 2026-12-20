@@ -1,7 +1,7 @@
 #!name=国内 DNS 映射
 #!desc=覆盖 .cn、抖音、常用大站及国内银行/支付/购物/金融证券，走 AliDNS + DNSPod 双 DoH，不影响 TikTok 与海外防漏
 #!tag=DNS
-#!date=2026-12-19
+#!date=2026-12-21
 
 [Rule]
 DOMAIN,dns.alidns.com,DIRECT
