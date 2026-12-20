@@ -1,0 +1,56 @@
+#!name=国内 DNS 映射
+#!desc=国内常用域名及抖音走 AliDNS + DNSPod 双 DoH，不影响 TikTok 与海外防漏
+#!tag=DNS
+#!date=2026-12-19
+
+[Rule]
+DOMAIN,dns.alidns.com,DIRECT
+DOMAIN,doh.pub,DIRECT
+
+[Host]
+dns.alidns.com = 223.5.5.5,223.6.6.6
+doh.pub = 1.12.12.12,120.53.53.53
+
+*.cn = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+
+# 抖音 / 字节国内（不含 TikTok）
+*.douyin.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.douyinpic.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.douyinvod.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.douyincdn.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.douyinstatic.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.iesdouyin.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.amemv.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.snssdk.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.zijieapi.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.bytedance.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.byteimg.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.bytetos.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.bytedns.net = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.bytegoofy.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.pstatp.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.ixigua.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.toutiao.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.ecombdapi.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.bdurl.net = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+
+# 常用国内大站 / CDN
+*.qq.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.weixin.qq.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.wechat.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.qpic.cn = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.taobao.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.tmall.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.alicdn.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.alipay.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.jd.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.360buyimg.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.bilibili.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.hdslb.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.baidu.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.163.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.126.net = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.xiaohongshu.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.meituan.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.amap.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.apple.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
