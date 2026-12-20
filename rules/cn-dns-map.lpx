@@ -112,7 +112,7 @@ doh.pub = 1.12.12.12
 *.sf-express.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 *.amap.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 *.autonavi.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
-*.sougou.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.sogou.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 
 # 常用国内大站 / 平台
 *.qq.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
