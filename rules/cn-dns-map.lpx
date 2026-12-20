@@ -59,6 +59,9 @@ doh.pub = 1.12.12.12,120.53.53.53
 *.alipayobjects.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 *.tenpay.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 *.jdfinance.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.xmccb.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.xmbankonline.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
+*.xib.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
 
 # 金融 / 证券 / 基金 / 保险
 *.eastmoney.com = server:"https://dns.alidns.com/dns-query,https://doh.pub/dns-query"
