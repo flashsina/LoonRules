@@ -53,11 +53,11 @@ python3 scripts/merge_apple.py source/icloud.txt source/apple.txt rules
 
 [`BL.lsr` 公开订阅链接](https://raw.githubusercontent.com/flashsina/LoonRules/main/rules/BL.lsr)
 
-BL 共 4493 条 `DOMAIN-SUFFIX`。订阅文件不含策略，在 Loon 里为该订阅选择代理策略。
+BL 共 4497 条 `DOMAIN-SUFFIX`。订阅文件不含策略，在 Loon 里为该订阅选择代理策略。
 
 上游来源：<https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/gfw.txt>
 
-原始快照在 `source/gfw.txt`（SHA-256 `33f81d050a1d76f61ccdd36b59d1444e9d47250560f9ec6993af4b024816e170`）。转换保留顺序，未筛选或增删。
+原始快照在 `source/gfw.txt`（SHA-256 `6f7473e8c03f5a71ca4aee945fb03ee34b86665a6936b19212e0643b7e761878`）。转换保留顺序，未筛选或增删。
 
 ```sh
 python3 scripts/convert_bl.py source/gfw.txt rules
